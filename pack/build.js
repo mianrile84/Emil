@@ -94,6 +94,8 @@ const mod = async n => { for (const b of [path.join(ROOT, 'node_modules'), '/hom
   const unOpenWith = exts.map(e => `  DeleteRegValue HKLM "Software\\Classes\\.${e}\\OpenWithProgids" "theempire.Emil.Archivo"`).join('\n');
   const terms = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(fs.readFileSync(path.join(ROOT, 'pack', 'TERMINOS-DE-USO.txt'), 'utf8').replace(/\r?\n/g, '\r\n'), 'utf16le')]);
   fs.writeFileSync(path.join(DIST, 'terminos-utf16.txt'), terms);
-  fs.writeFileSync(path.join(DIST, 'emil.nsi'), tpl.replace(/@VERSION@/g, VER).replace(/@DIST@/g, DIST.replace(/\\/g, '/')).replace(/@ROOT@/g, ROOT.replace(/\\/g, '/')).replace('@OPENWITH@', openWith).replace('@UNOPENWITH@', unOpenWith).replace('@ABRE@', exts.map(e => '.' + e).join(';')).replace('@ABREJSON@', exts.map(e => '.' + e).join(';')));
+  // En Windows, makensis necesita rutas con «\\»; en Linux, con «/».
+  const ruta = (base, resto) => { const r = base.replace(/\\/g, '/') + resto; return process.platform === 'win32' ? r.replace(/\//g, '\\') : r; };
+  fs.writeFileSync(path.join(DIST, 'emil.nsi'), tpl.replace(/@VERSION@/g, VER).replace(/@DIST@([^"\r\n]*)/g, (m, r) => ruta(DIST, r)).replace(/@ROOT@([^"\r\n]*)/g, (m, r) => ruta(ROOT, r)).replace('@OPENWITH@', openWith).replace('@UNOPENWITH@', unOpenWith).replace('@ABRE@', exts.map(e => '.' + e).join(';')).replace('@ABREJSON@', exts.map(e => '.' + e).join(';')));
   console.log('listo', VER, exts.length, 'extensiones', keep.size, 'paquetes');
 })().catch(e => { console.error(e); process.exit(1); });
