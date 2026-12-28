@@ -1,0 +1,9 @@
+{
+  "name": "emil",
+  "productName": "Emil",
+  "version": "1.4.1",
+  "description": "Emil — convertidor. Complemento de Corto Suite. Un producto de the empire.",
+  "main": "main.js",
+  "author": "the empire",
+  "license": "UNLICENSED"
+}

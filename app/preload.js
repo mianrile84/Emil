@@ -1,0 +1,31 @@
+'use strict';
+// ᓚᘏᗢ huella de MIGUEL CODE · Emil · Miguel Ángel Rincón León · @mianrile · the empire
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+contextBridge.exposeInMainWorld('emil', {
+  init: () => ipcRenderer.invoke('init'),
+  status: () => ipcRenderer.invoke('status'),
+  inspect: paths => ipcRenderer.invoke('inspect', paths),
+  start: batch => ipcRenderer.invoke('start', batch),
+  cancel: (run, item) => ipcRenderer.invoke('cancel', run, item),
+  cfg: patch => ipcRenderer.invoke('cfg-set', patch),
+  pickFiles: () => ipcRenderer.invoke('pick-files'),
+  pickFolder: t => ipcRenderer.invoke('pick-folder', t),
+  open: p => ipcRenderer.invoke('open-path', p),
+  show: p => ipcRenderer.invoke('show-item', p),
+  url: u => ipcRenderer.invoke('open-url', u),
+  history: () => ipcRenderer.invoke('history'),
+  historyClear: () => ipcRenderer.invoke('history-clear'),
+  licenses: () => ipcRenderer.invoke('licenses'),
+  integration: () => ipcRenderer.invoke('integration'),
+  win: a => ipcRenderer.send('win', a),
+  sheetPeek: (p, f) => ipcRenderer.invoke('sheet-peek', p, f),
+  videoFrame: (p, t, w) => ipcRenderer.invoke('video-frame', p, t, w),
+  videoProxy: p => ipcRenderer.invoke('video-proxy', p),
+  imagePixels: (p, m) => ipcRenderer.invoke('image-pixels', p, m),
+  audioPeaks: (p, n) => ipcRenderer.invoke('audio-peaks', p, n),
+  videoInfo: p => ipcRenderer.invoke('video-info', p),
+  pickFile: o => ipcRenderer.invoke('pick-file', o),
+  watch: { state: () => ipcRenderer.invoke('watch-state'), add: w => ipcRenderer.invoke('watch-add', w), set: (id, p) => ipcRenderer.invoke('watch-set', id, p), remove: id => ipcRenderer.invoke('watch-remove', id), pause: v => ipcRenderer.invoke('watch-pause', v) },
+  pathOf: f => { try { return webUtils.getPathForFile(f); } catch { return f.path || ''; } },
+  on: (ch, fn) => { const h = (_e, ...a) => fn(...a); ipcRenderer.on(ch, h); return () => ipcRenderer.removeListener(ch, h); },
+});

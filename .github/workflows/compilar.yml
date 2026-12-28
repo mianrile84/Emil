@@ -1,0 +1,83 @@
+# Compila Emil para Windows en los servidores de GitHub.
+# Se ejecuta en cada cambio; si la versión de app/package.json es nueva, la publica en Releases.
+# huella · Emil · MIGUEL CODE (Miguel Ángel Rincón León · @mianrile) · the empire
+name: Compilar Emil
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # FFmpeg LGPL (sin x264 ni x265) de BtbN. Para fijar una compilación exacta, cambia «latest» por la etiqueta del día.
+  FFMPEG_URL: https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-8.1.zip
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependencias (Electron, librerías y modelo de voz)
+        run: npm ci
+
+      - name: Verificar el modelo de voz (huellas SHA-256)
+        run: node pack/modelo-voz.js
+
+      - name: Bajar FFmpeg LGPL
+        shell: pwsh
+        run: |
+          Invoke-WebRequest $env:FFMPEG_URL -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg
+          $d = (Get-ChildItem ffmpeg -Directory)[0].FullName
+          "EMIL_FFMPEG_DIR=$d" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Armar el programa
+        shell: pwsh
+        run: |
+          $env:EMIL_DIST = Join-Path $env:GITHUB_WORKSPACE "dist-emil"
+          node pack/build.js
+
+      - name: Instalar NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Armar el instalador
+        working-directory: dist-emil
+        run: '& "C:\Program Files (x86)\NSIS\makensis.exe" /V2 emil.nsi'
+
+      - name: Empaquetar en .zip
+        shell: pwsh
+        run: |
+          $v = (Get-Content app/package.json | ConvertFrom-Json).version
+          "VERSION=$v" | Out-File -Append $env:GITHUB_ENV
+          $short = ($v -split '\.')[0..1] -join '.'
+          New-Item -ItemType Directory -Force salida | Out-Null
+          Compress-Archive -Path "dist-emil/Instalar Emil $v.exe" -DestinationPath "salida/Emil $short - instalador.zip"
+          Compress-Archive -Path "dist-emil/Emil" -DestinationPath "salida/Emil $short - portable.zip"
+          Get-ChildItem salida
+
+      - name: Guardar resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: emil-windows
+          path: salida/*.zip
+
+      - name: Publicar versión (si es nueva)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "v$env:VERSION" 2>$null
+          if ($LASTEXITCODE -eq 0) { "La versión v$env:VERSION ya está publicada."; exit 0 }
+          gh release create "v$env:VERSION" (Get-ChildItem salida/*.zip).FullName --target $env:GITHUB_SHA --title "Emil $env:VERSION" --notes-file NOTAS-VERSION.md

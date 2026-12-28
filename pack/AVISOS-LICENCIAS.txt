@@ -1,0 +1,67 @@
+EMIL — CONVERTIDOR · AVISOS Y LICENCIAS
+Un complemento de Corto Suite · un producto de the empire
+© 2026 Miguel Ángel Rincón León (MIGUEL CODE) y the empire.
+Emil es código abierto: el código va bajo la GNU AGPL 3.0 (LICENSE.txt) y el nombre, el personaje y
+las ilustraciones bajo Creative Commons Atribución 4.0 (LICENSE-ARTE.txt). Ver LICENCIA.md.
+El código fuente completo se publica en GitHub (github.com/mianrile84/emil) y se entrega a quien
+lo pida: mrincon@theempire.tech.
+
+Emil es gratis y funciona en tu equipo: no envía tus archivos a ningún servidor.
+Está construido con componentes de código abierto. Sus licencias permiten usarlos y
+distribuirlos gratis; aquí se reconoce a sus autores. Los textos completos de cada
+licencia están en la carpeta «licencias» junto a este archivo.
+
+MOTOR DE VIDEO, AUDIO E IMAGEN
+- FFmpeg 8.1 (compilación LGPL v3, sin x264 ni x265 ni otros componentes GPL). Licencia: GNU LGPL 3.0.
+  FFmpeg es una marca de Fabrice Bellard. Emil lo usa como programa aparte (engines\ffmpeg.exe), sin
+  modificarlo; puedes reemplazarlo por otra compilación. El código fuente exacto y los guiones
+  de compilación vienen en engines\codigo-fuente, y también se entregan a quien los pida:
+  mrincon@theempire.tech (oferta válida por 3 años desde cada versión). Incluye bibliotecas con sus propias
+  licencias libres (libvpx, libaom, SVT-AV1, libwebp, libjxl, libopus, libvorbis, LAME,
+  OpenH264 de Cisco, OpenJPEG, entre otras); el detalle está en engines\LICENCIA-FFmpeg.txt.
+
+APLICACIÓN
+- Electron y Chromium — MIT y licencias de Chromium (ver licencias\electron.txt y LICENSES.chromium.html).
+- PDF.js (Mozilla) 4.10 — Apache 2.0. Dibuja y lee páginas de PDF.
+- pdf-lib 1.17 — MIT. Crea y une PDF.
+- Mammoth 1.13 — BSD de 2 cláusulas. Lee documentos de Word.
+- html-to-docx 2.0 — MIT. Escribe documentos de Word.
+- marked 18 — MIT. Lee Markdown.
+- Turndown 7.2 — MIT. Escribe Markdown.
+- domino (@mixmark-io) 2.3 — BSD de 2 cláusulas y MIT.
+- SheetJS Community Edition (xlsx) 0.18 — Apache 2.0. Hojas de cálculo.
+- cfb (SheetJS) 1.2 — Apache 2.0. Archivos compuestos de Office (MSG).
+- JSZip 3.10 — se usa bajo la licencia MIT (licencia doble MIT o GPLv3; se elige MIT).
+- postal-mime 4.2 — MIT-0. Lee correos EML.
+- @kenjiuno/msgreader 1.29 — Apache 2.0. Lee correos de Outlook (MSG).
+- js-yaml 5.6 — MIT. fast-xml-parser 5.12 — MIT. smol-toml 1.9 — BSD de 3 cláusulas.
+- iconv-lite 0.7 — MIT. Codificaciones de texto antiguas.
+- ag-psd 34 — MIT. Lee archivos de Photoshop.
+- ImageTracer.js 1.2 — dominio público (Unlicense). Vectoriza imágenes.
+- wawoff2 2.0 — MIT (incluye WOFF2 de Google, licencia MIT).
+
+TIPOGRAFÍAS DE LA INTERFAZ (SIL Open Font License 1.1)
+- Zen Kaku Gothic New — Yoshimichi Ohira. Shippori Mincho B1 — FONTDASU. Inter — Rasmus Andersson.
+
+MARCAS DE TERCEROS
+Microsoft Word, Excel, PowerPoint, Outlook y Windows son marcas de Microsoft. Apple Pages,
+Numbers, Keynote, Apple Mail y iPhone son marcas de Apple. Google Calendar y Google
+Contactos son marcas de Google. Adobe Photoshop e Illustrator son marcas de Adobe.
+LibreOffice es una marca de The Document Foundation. Emil las nombra solo para decir con
+qué formatos trabaja; no hay afiliación ni respaldo de ninguna de esas empresas.
+Si Word, Excel, PowerPoint, Outlook o LibreOffice están instalados en el equipo, Emil los
+abre por detrás para convertir con la mayor fidelidad; esos programas se rigen por sus
+propias licencias, que debe tener quien los usa.
+
+--- Agregados en Emil 1.1 ---
+tesseract.js 5 y tesseract.js-core (Apache License 2.0) · reconocimiento de texto (OCR) en el equipo.
+Datos de idioma español e inglés de Tesseract (tessdata_best 4.0.0, Apache License 2.0).
+Las licencias completas están en la carpeta «licencias».
+
+--- Agregados en Emil 1.2 ---
+Whisper «small» de OpenAI (MIT License), versión ONNX cuantizada de Xenova · transcripción de voz en el equipo.
+Transformers.js (@huggingface/transformers 3, Apache License 2.0) y ONNX Runtime (onnxruntime-node 1.21, MIT License, © Microsoft).
+7-Zip, versión independiente 7za (© Igor Pavlov, GNU LGPL 2.1 o posterior), sin el código de RAR · crea y abre
+ZIP y 7z con contraseña. Emil lo ejecuta como programa aparte (engines\7za.exe). Código fuente: https://www.7-zip.org
+Lo empaqueta 7zip-bin (© Vladimir Krivosheev, MIT). Desde la 1.2 reemplaza a 7z-wasm.
+Los archivos RAR se abren con el «tar» que trae Windows.

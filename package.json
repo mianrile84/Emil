@@ -1,0 +1,48 @@
+{
+  "name": "emil",
+  "version": "1.4.1",
+  "description": "Emil — convertidor de archivos para Windows. Complemento independiente de Corto Suite. Un producto de the empire.",
+  "main": "app/main.js",
+  "scripts": {
+    "modelo": "node pack/modelo-voz.js",
+    "compilar": "node pack/modelo-voz.js && node pack/build.js",
+    "pruebas": "node test/routes.js"
+  },
+  "author": "Miguel Ángel Rincón León (MIGUEL CODE) · the empire",
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@kenjiuno/msgreader": "^1.29.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/spa": "^1.0.0",
+    "ag-psd": "^34.2.6",
+    "cfb": "^1.2.2",
+    "docx": "^9.16.2",
+    "fast-xml-parser": "^5.12.1",
+    "html-to-docx": "^2.0.0",
+    "iconv-lite": "^0.7.3",
+    "imagetracerjs": "^1.2.6",
+    "js-yaml": "^5.6.0",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "postal-mime": "^4.2.1",
+    "smol-toml": "^1.9.1",
+    "tar-stream": "^3.3.0",
+    "tesseract.js": "^5.1.1",
+    "turndown": "^7.2.5",
+    "wawoff2": "^2.0.1",
+    "xlsx": "^0.18.5",
+    "7zip-bin": "5.2.0",
+    "sts-whisper-small": "1.0.0"
+  },
+  "private": true,
+  "homepage": "https://theempire.tech",
+  "devDependencies": {
+    "electron": "39.2.7",
+    "resedit": "3.1.1",
+    "pe-library": "2.0.3"
+  }
+}

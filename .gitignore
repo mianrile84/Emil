@@ -1,0 +1,20 @@
+# ᓚᘏᗢ huella de MIGUEL CODE · Emil
+# Librerías (se instalan con «npm ci»)
+node_modules/
+# El modelo de voz llega con npm y se verifica al compilar (pesa 242 MB)
+app/vendor/voz/whisper-small/
+# Ejecutables y compilación (se arman con los pasos del README)
+dist/
+dist-emil/
+salida/
+*.exe
+*.zip
+*.7z
+# Salidas de las pruebas
+emil-out*/
+*.log
+*.tmp
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

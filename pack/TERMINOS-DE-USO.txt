@@ -1,0 +1,30 @@
+EMIL — CONVERTIDOR · TÉRMINOS DE USO Y PRIVACIDAD
+Un complemento de Corto Suite · un producto de the empire
+
+1. Es gratis. Puedes instalar Emil y usarlo para trabajo personal o comercial sin pagar nada.
+
+2. Tus archivos son tuyos. Emil trabaja en tu equipo: no sube, no copia a ningún servidor y
+   no analiza lo que conviertes. No recoge datos de uso. Guarda solo tus ajustes y el
+   historial de conversiones, en tu propia carpeta de usuario, y puedes borrarlo desde Emil.
+
+3. Lo que conviertes es tu responsabilidad. Convierte solo archivos que tengas derecho a usar.
+   Emil no quita protecciones anticopia ni contraseñas.
+
+4. Sin garantía. Emil se entrega «tal cual». Ponemos cuidado en que cada conversión salga
+   bien y nunca reemplaza un archivo sin preguntar, pero conserva siempre tus originales.
+   the empire no responde por pérdidas de datos o daños derivados del uso del programa.
+
+5. Office y LibreOffice. Si los tienes instalados, Emil los usa por detrás para convertir
+   documentos con más fidelidad. Esos programas se rigen por sus propias licencias.
+
+6. Código abierto. El código de Emil se publica bajo la GNU AGPL 3.0: puedes estudiarlo,
+   cambiarlo y compartirlo, y quien reparta una versión modificada debe publicar su código bajo
+   la misma licencia y conservar las huellas del autor. Emil incluye además componentes libres
+   con sus propias licencias; el detalle está en AVISOS-LICENCIAS.txt y TERCEROS.md.
+
+7. El nombre Emil, el personaje y sus ilustraciones se publican bajo Creative Commons
+   Atribución 4.0: se pueden usar mencionando al autor (Miguel Ángel Rincón León · MIGUEL CODE ·
+   the empire). No los uses para presentar otro producto como si fuera de the empire.
+
+Contacto: mrincon@theempire.tech · theempire.tech
+© 2026 Miguel Rincón · the empire · código abierto (AGPL-3.0)
