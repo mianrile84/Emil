@@ -53,7 +53,18 @@ jobs:
 
       - name: Armar el instalador
         working-directory: dist-emil
-        run: '& "C:\Program Files (x86)\NSIS\makensis.exe" /V2 emil.nsi'
+        shell: pwsh
+        run: |
+          # El guion está en UTF-8: se le avisa a NSIS para que lea bien las tildes y la raya «—».
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /V3 /INPUTCHARSET UTF8 emil.nsi *> makensis.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            # Deja las últimas líneas visibles en el resumen de la compilación (sin entrar a los registros).
+            $t = (Get-Content makensis.log -Tail 40) -join '%0A'
+            "::error title=Instalador (NSIS)::$t"
+            exit $code
+          }
+          Get-Content makensis.log -Tail 5
 
       - name: Empaquetar en .zip
         shell: pwsh
@@ -64,13 +75,50 @@ jobs:
           New-Item -ItemType Directory -Force salida | Out-Null
           Compress-Archive -Path "dist-emil/Instalar Emil $v.exe" -DestinationPath "salida/Emil $short - instalador.zip"
           Compress-Archive -Path "dist-emil/Emil" -DestinationPath "salida/Emil $short - portable.zip"
-          Get-ChildItem salida
+          # Copia con nombre fijo: la web enlaza siempre a la última versión con este mismo nombre.
+          New-Item -ItemType Directory -Force descarga | Out-Null
+          Copy-Item "dist-emil/Instalar Emil $v.exe" "descarga/Instalar-Emil-Windows.exe"
+          Get-ChildItem salida, descarga
+
+      - name: Subir el instalador para firmar
+        id: sin-firmar
+        uses: actions/upload-artifact@v4
+        with:
+          name: emil-instalador-sin-firmar
+          path: descarga/Instalar-Emil-Windows.exe
+
+      # Firma gratuita de SignPath Foundation. Se activa sola cuando el proyecto esté aprobado y existan,
+      # en Settings › Secrets and variables › Actions, el secreto SIGNPATH_API_TOKEN y las variables
+      # SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG y SIGNPATH_POLICY_SLUG. Mientras tanto se omite.
+      - name: Firmar con SignPath (cuando esté aprobado)
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.sin-firmar.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: descarga-firmada
+
+      - name: Usar el instalador firmado si existe
+        shell: pwsh
+        run: |
+          if (Test-Path descarga-firmada/Instalar-Emil-Windows.exe) {
+            Copy-Item descarga-firmada/Instalar-Emil-Windows.exe descarga/Instalar-Emil-Windows.exe -Force
+            "Instalador firmado por SignPath."
+          } else { "Instalador sin firmar (SignPath aún no está activo)." }
+          (Get-FileHash descarga/Instalar-Emil-Windows.exe -Algorithm SHA256).Hash.ToLower() + "  Instalar-Emil-Windows.exe" | Out-File -Encoding ascii descarga/SHA256.txt
+          Get-Content descarga/SHA256.txt
 
       - name: Guardar resultado
         uses: actions/upload-artifact@v4
         with:
           name: emil-windows
-          path: salida/*.zip
+          path: |
+            salida/*.zip
+            descarga/*
 
       - name: Publicar versión (si es nueva)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -80,4 +128,4 @@ jobs:
         run: |
           gh release view "v$env:VERSION" 2>$null
           if ($LASTEXITCODE -eq 0) { "La versión v$env:VERSION ya está publicada."; exit 0 }
-          gh release create "v$env:VERSION" (Get-ChildItem salida/*.zip).FullName --target $env:GITHUB_SHA --title "Emil $env:VERSION" --notes-file NOTAS-VERSION.md
+          gh release create "v$env:VERSION" ((Get-ChildItem salida/*.zip, descarga/*).FullName) --target $env:GITHUB_SHA --title "Emil $env:VERSION" --notes-file NOTAS-VERSION.md

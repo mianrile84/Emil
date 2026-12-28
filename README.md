@@ -10,7 +10,9 @@ Complemento independiente de Corto Suite · un producto de the empire</p>
 > **Código abierto.** El código está bajo AGPL-3.0; el personaje y las ilustraciones, bajo CC BY 4.0
 > (libres, mencionando al autor). Ver [LICENCIA.md](LICENCIA.md).
 >
-> **Descargar:** la última versión está en [Releases](../../releases), dentro de un `.zip`.
+> **Descargar para Windows:** [Instalar-Emil-Windows.exe](https://github.com/mianrile84/Emil/releases/latest/download/Instalar-Emil-Windows.exe)
+> (siempre la última versión). También están el `.zip` del instalador y la versión portable en [Releases](../../releases).
+> macOS y Linux: próximamente.
 
 ---
 
@@ -22,12 +24,14 @@ Todo pasa en el equipo: sin nube, sin cuentas y sin enviar nada a ninguna parte.
 Funciona solo o como complemento de **Corto Suite**: si la suite está instalada, Emil aparece en su barra
 flotante. Su personaje es Emil, un perro boticario de Edo que carga a la espalda su mueble de cajoncitos.
 
-## Qué hace (versión 1.3)
+## Qué hace (versión 1.4)
 
 | Área | Funciones |
 |---|---|
-| **Varios formatos a la vez** (nuevo) | Marca varios destinos para el mismo archivo (por ejemplo MP3, un GIF y fotogramas de un video); cada uno con sus ajustes, y todo sale junto en una carpeta «nombre - Emil» |
-| **Vista previa de video** (nuevo) | Línea de tiempo para elegir de dónde sale el GIF, el recorte, los fotogramas o la portada, con la tira de cuadros que van a salir |
+| **Quitar el fondo** (nuevo en la 1.4.1) | Imágenes a PNG con transparencia: cuentagotas para el color del fondo, tolerancia, borde suave y pinceles «Borrar» y «Restaurar» |
+| **Encuadre y tramos** (nuevo en la 1.4) | Recortar o reencuadrar imágenes a 1:1, 4:5, 9:16, 16:9…; marcar el tramo de un audio sobre su onda para convertir, recortar o transcribir solo esa parte |
+| **Varios formatos a la vez** | Marca varios destinos para el mismo archivo (por ejemplo MP3, un GIF y fotogramas de un video); cada uno con sus ajustes, y todo sale junto en una carpeta «nombre - Emil» |
+| **Vista previa de video** | Línea de tiempo para elegir de dónde sale el GIF, el recorte, los fotogramas o la portada, con la tira de cuadros que van a salir |
 | **Transcribir** | Cualquier audio, o el sonido de un video, a Word con marcas de tiempo, texto, o subtítulos SRT y VTT. Reconoce el idioma solo (español, inglés, portugués, francés y más) |
 | **Video** | Entre formatos, GIF y WebP animados, audio, portada, fotogramas, recortar con entrada y salida, quemar subtítulos, unir, peso máximo para WhatsApp o correo |
 | **Audio** | Entre formatos, igualar volumen, fundidos, recortar, video con onda de sonido |
@@ -61,11 +65,18 @@ En Windows 10 u 11 de 64 bits, con Node.js 22 y NSIS 3:
 2. Bajar FFmpeg LGPL para Windows (`ffmpeg-n8.1-latest-win64-lgpl-8.1.zip` de BtbN), descomprimirlo e indicar la carpeta:
    `$env:EMIL_FFMPEG_DIR="C:\ruta\ffmpeg-n8.1-latest-win64-lgpl-8.1"`
 3. Armar: `npm run compilar` → queda en `..\dist-emil\Emil` con el script del instalador.
-4. Instalador: `makensis ..\dist-emil\emil.nsi` → `Instalar Emil 1.3.0.exe`
+4. Instalador: `makensis /INPUTCHARSET UTF8 ..\dist-emil\emil.nsi` → `Instalar Emil <versión>.exe`
 
 Los ejecutables y el modelo de voz no se guardan en el repositorio (pesan mucho). GitHub los arma solo con
 cada cambio (ver `.github/workflows/compilar.yml`) y, cuando cambia la versión de `app/package.json`,
-publica una Release con dos `.zip`: el instalador y la versión portable.
+publica una Release con el instalador listo para descargar (`Instalar-Emil-Windows.exe`, con su huella
+SHA-256 en `SHA256.txt`) y dos `.zip`: el instalador y la versión portable.
+
+## Si Windows muestra un aviso al instalar
+
+Mientras la firma de código queda activa, Windows puede mostrar «Windows protegió su PC». Es normal en programas
+nuevos: toca **Más información** y luego **Ejecutar de todas formas**. Para comprobar que el archivo es el original,
+compara su huella con la de `SHA256.txt` (en PowerShell: `Get-FileHash .\Instalar-Emil-Windows.exe`).
 
 ## Integración con Corto Suite
 
@@ -78,7 +89,7 @@ la barra, los tipos de archivo que abre y el orden. Al desinstalarlo, ambos se b
 
 Los programas de Windows que se publican en Releases se compilan desde este repositorio con GitHub Actions.
 La firma de código es gratuita, la provee [SignPath.io](https://about.signpath.io) y el certificado lo emite
-[SignPath Foundation](https://signpath.org).
+[SignPath Foundation](https://signpath.org). Los detalles están en [FIRMA-DE-CODIGO.md](FIRMA-DE-CODIGO.md).
 
 - **Autor y aprobador de las versiones:** Miguel Ángel Rincón León ([@mianrile84](https://github.com/mianrile84)).
 - **Privacidad:** Emil no envía información a ninguna parte. No se conecta a internet, no tiene cuentas
