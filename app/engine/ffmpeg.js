@@ -80,7 +80,7 @@ function exec(args, { dur = 0, onProgress, signal, input } = {}) {
       if (signal && signal.aborted) return reject(Object.assign(new Error('Cancelado'), { cancelled: true }));
       if (code === 0) return resolve(err);
       const line = err.split('\n').map(x => x.trim()).filter(x => x && !/^(frame=|size=|Press|Stream mapping|\s*Stream #)/.test(x)).slice(-3).join(' · ');
-      reject(new Error(friendly(line) || 'El motor no pudo convertir este archivo.'));
+      reject(new Error(friendly(line) || 'El motor no pudo transmutar este archivo.'));
     });
   });
 }

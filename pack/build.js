@@ -76,7 +76,7 @@ const mod = async n => { for (const b of [path.join(ROOT, 'node_modules'), '/hom
   fs.copyFileSync(path.join(ROOT, 'app', 'img', 'emil_cabeza.png'), path.join(OUT, 'barra', 'emil_cabeza.png'));
   fs.copyFileSync(path.join(ROOT, 'work', 'emil_src.png'), path.join(OUT, 'barra', 'emil_cuerpo.png'));
   // ejecutable con su ícono y sus datos
-  const exeOld = path.join(OUT, 'electron.exe'), exe = path.join(OUT, 'Emil Convertidor.exe');
+  const exeOld = path.join(OUT, 'electron.exe'), exe = path.join(OUT, 'Emil Transmutador.exe');
   const obj = PE.NtExecutable.from(fs.readFileSync(exeOld), { ignoreCert: true }); const res = PE.NtExecutableResource.from(obj);
   const groups = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
   ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, groups[0].id, groups[0].lang, ResEdit.Data.IconFile.from(fs.readFileSync(path.join(ROOT, 'app', 'img', 'emil.ico'))).icons.map(i => i.data));

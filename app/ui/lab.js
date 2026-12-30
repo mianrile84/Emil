@@ -1,7 +1,7 @@
 'use strict';
 // ᓚᘏᗢ huella de MIGUEL CODE · Emil · Miguel Ángel Rincón León · @mianrile · the empire
 // Transmutador 1.4 · el laboratorio: mientras transmuta, Emil trabaja en su caldero.
-// Escucha los mismos avisos que la lista ('job'); no cambia cómo se convierte nada.
+// Escucha los mismos avisos que la lista ('job'); no cambia cómo se transmuta nada.
 (() => {
   const PHRASES = ['Calentando el caldero…', 'Mezclando las esencias…', 'Leyendo el grimorio de formatos…', 'Destilando los píxeles…', 'Afinando la fórmula…', 'Vertiendo el elixir…', 'Moliendo en el mortero…', 'Sellando el frasco…'];
   const L = { el: null, run: null, hidden: false, t: 0, ph: 0, showT: 0, phT: 0, endT: 0 };

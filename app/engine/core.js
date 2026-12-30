@@ -82,13 +82,13 @@ function uniq(p, mode) {
 function outFolderFor(item, o) {
   let dir = o.dest === 'carpeta' && o.folder ? o.folder : path.dirname(item.path);
   if (o.dest === 'carpeta' && o.folder && o.keepTree && item.root && item.rel) dir = path.join(o.folder, path.basename(item.root), path.dirname(item.rel));
-  if (o.sub) dir = path.join(dir, 'Convertidos con Emil');
+  if (o.sub) dir = path.join(dir, 'Transmutados con Emil');
   // varios formatos de un mismo archivo: todo queda junto en su propia carpeta
   if (item.into) dir = path.join(dir, String(item.into).replace(/[\\/:*?"<>|]+/g, '_'));
   fs.mkdirSync(dir, { recursive: true }); return dir;
 }
 
-// ---------- contexto de cada conversión ----------
+// ---------- contexto de cada transmutación ----------
 function makeCtx(item, route, opts, run, signal) {
   const base = path.basename(item.path).replace(/\.(tar\.(gz|bz2|xz)|[^.]+)$/i, '');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'emil-'));

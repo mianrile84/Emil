@@ -1,6 +1,6 @@
 'use strict';
 // ᓚᘏᗢ huella de MIGUEL CODE · Emil · Miguel Ángel Rincón León · @mianrile · the empire
-// Emil 1.1 · carpetas vigiladas: lo que cae en la carpeta se convierte solo con una receta.
+// Emil 1.1 · carpetas vigiladas: lo que cae en la carpeta se transmuta solo con una receta.
 // Se puede pausar, deja un registro y vive en la bandeja de Windows mientras haya carpetas vigiladas.
 const fs = require('fs'), path = require('path');
 module.exports = function (o) {
@@ -14,7 +14,7 @@ module.exports = function (o) {
     try { fs.appendFileSync(LOG, `${new Date(e.t).toISOString()}\t${kind}\t${e.dir}\t${msg}\n`); } catch { }
     emit('watch-log', e); return e;
   }
-  const OUTSUB = 'Convertidos con Emil';
+  const OUTSUB = 'Transmutados con Emil';
   const ignored = n => /^(~\$|\.|desktop\.ini$|thumbs\.db$)|\.(tmp|part|crdownload|download)$/i.test(n);
   function key(p, st) { return p + '|' + st.size + '|' + st.mtimeMs; }
   // primera pasada: lo que ya estaba se da por visto (salvo que se pida procesarlo)
@@ -40,20 +40,20 @@ module.exports = function (o) {
       const ds = (r.dests || [r.dest]).filter(d => (it.targets || []).some(x => x.dest === d && x.ok));
       if (!ds.length) { log(w, `«${path.basename(p)}»: la receta «${r.n || r.dest}» no aplica a ${it.fmtName || it.fmt}`, 'aviso', p); return; }
       const t = it.targets.find(x => x.dest === ds[0]);
-      log(w, `Convirtiendo «${path.basename(p)}» con «${r.n || t.label}»…`, 'info', p);
+      log(w, `Transmutando «${path.basename(p)}» con «${r.n || t.label}»…`, 'info', p);
       const into = ds.length > 1 ? path.basename(p).replace(/\.(tar\.(gz|bz2|xz)|[^.]+)$/i, '') + ' - Emil' : '', wid = 'w' + Date.now().toString(36);
       const items = ds.map(d => ({ id: wid + '#' + d, path: p, fmt: it.fmt, dest: d, opts: ((r.optsBy || {})[d]) || (d === r.dest ? r.opts : {}) || {}, into }));
       const all = await new Promise(res => { const got = []; core.start({ items, all: [], merges: [], o: { dest: w.out ? 'carpeta' : 'junto', folder: w.out || '', sub: !w.out, exists: 'renombrar', parallel: 1 } }, (ev, d) => { if (ev === 'done') got.push(d); if (ev === 'end') res(got); }); });
       const okR = all.filter(d => d.ok), res = okR.length ? { ok: true, outs: okR.flatMap(d => d.outs) } : all[0];
       if (res && res.ok) { log(w, `Listo: «${path.basename(p)}» → ${res.outs.map(x => path.basename(x.path)).join(', ')}${okR.length < all.length ? ' (algún formato falló: ' + all.find(d => !d.ok).error + ')' : ''}`, 'ok', res.outs[0] && res.outs[0].path); if (w.afterMove) { try { const done = path.join(w.dir, OUTSUB, 'originales'); fs.mkdirSync(done, { recursive: true }); fs.renameSync(p, path.join(done, path.basename(p))); } catch { } } }
-      else log(w, `«${path.basename(p)}»: ${(res && res.error) || 'no se pudo convertir'}`, 'error', p);
+      else log(w, `«${path.basename(p)}»: ${(res && res.error) || 'no se pudo transmutar'}`, 'error', p);
     } catch (e) { log(w, `«${path.basename(p)}»: ${e.message}`, 'error', p); }
     finally { busy.delete(p); updateTray(); }
   }
   function updateTray() {
     const on = list().filter(w => w.on); if (!on.length) { if (tray) { tray.destroy(); tray = null; } return; }
     if (!tray) { try { tray = new Tray(nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 })); tray.on('double-click', showWin); } catch { return; } }
-    tray.setToolTip(`Emil · ${paused ? 'en pausa' : 'vigilando ' + on.length + (on.length === 1 ? ' carpeta' : ' carpetas')}${busy.size ? ' · convirtiendo ' + busy.size : ''}`);
+    tray.setToolTip(`Emil · ${paused ? 'en pausa' : 'vigilando ' + on.length + (on.length === 1 ? ' carpeta' : ' carpetas')}${busy.size ? ' · transmutando ' + busy.size : ''}`);
     tray.setContextMenu(Menu.buildFromTemplate([{ label: `Vigilando ${on.length} ${on.length === 1 ? 'carpeta' : 'carpetas'}`, enabled: false }, ...on.map(w => ({ label: '  ' + path.basename(w.dir) + ' → ' + ((w.recipe || {}).n || ''), enabled: false })), { type: 'separator' },
       { label: paused ? 'Reanudar' : 'Pausar todo', click: () => setPaused(!paused) }, { label: 'Abrir Emil', click: showWin }, { type: 'separator' }, { label: 'Salir de Emil', click: () => { o.quit(); } }]));
   }

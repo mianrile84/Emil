@@ -78,7 +78,7 @@ for (const [to, label] of Object.entries(AOUT)) register({
     if (!info.hasAudio) throw new Error('Este archivo no tiene sonido.');
     const out = ctx.out(FF.AUDIO_OUT[to]);
     const D = FF.effDur(o, info);
-    // volumen parejo: primero se mide (la barra avanza hasta un 30 %), luego se convierte con ganancia fija
+    // volumen parejo: primero se mide (la barra avanza hasta un 30 %), luego se transmuta con ganancia fija
     let meas = null; if (o.norm) { ctx.progress(0.02); meas = await FF.measureLoud(ctx.src, o, info, ctx.signal); ctx.progress(0.3); }
     const af = FF.audioFilters(Object.assign({ _fmt: to }, o), info, meas);
     // el codificador WMA se come el primer bloque (2048 muestras): se compensa para que no empiece antes ni se corte

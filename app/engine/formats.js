@@ -1,7 +1,7 @@
 'use strict';
 // ᓚᘏᗢ huella de MIGUEL CODE · Emil · Miguel Ángel Rincón León · @mianrile · the empire
 // Catálogo de formatos que Emil reconoce: familia, nombre legible y extensiones.
-// La familia decide a qué se puede convertir algo de forma coherente.
+// La familia decide a qué se puede transmutar algo de forma coherente.
 
 const FAM = {
   video: { name: 'Video', plural: 'Videos', icon: 'video' },

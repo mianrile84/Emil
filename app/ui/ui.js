@@ -141,7 +141,7 @@ async function addPaths(paths) {
   render();
 }
 $('#bPickF').onclick = $('#bAddF').onclick = async () => addPaths(await window.emil.pickFiles());
-$('#bPickD').onclick = $('#bAddD').onclick = async () => { const d = await window.emil.pickFolder('Elegir una carpeta para convertir lo que tiene adentro'); if (d) addPaths([d]); };
+$('#bPickD').onclick = $('#bAddD').onclick = async () => { const d = await window.emil.pickFolder('Elegir una carpeta para transmutar lo que tiene adentro'); if (d) addPaths([d]); };
 $('#bClear').onclick = () => { if (S.run) return; S.items = []; S.sel = null; S.choice = {}; S.view = 'formatos'; render(); };
 $('#bClearDone').onclick = () => { if (S.run) return; S.items = S.items.filter(i => i.state !== 'hecho'); render(); };
 window.emil.on('open-files', f => addPaths(f));
@@ -189,7 +189,7 @@ function choiceFor(g) {
   }
   return c;
 }
-// cuando cambia lo elegido, lo que ya se había convertido de ese grupo vuelve a quedar listo para convertir otra vez
+// cuando cambia lo elegido, lo que ya se había transmutado de ese grupo vuelve a quedar listo para transmutar otra vez
 function touched(g) { let n = 0; for (const it of g.items) if (['hecho', 'omitido', 'error'].includes(it.state) && !S.run) { it.state = 'listo'; it.check = true; it.error = ''; it.jobs = null; n++; } if (n) render(); else updateGo(); }
 const labelOf = (g, d) => (g.targets.find(t => t.dest === d) || {}).label || d;
 
@@ -203,8 +203,8 @@ function render() {
     const c = choiceFor(g); const fam = S.families[g.fam] || { plural: g.fam }; const L = c.dests.map(d => labelOf(g, d));
     const fmts = [...new Set(g.items.map(i => i.fmtName))];
     return `<article class="grp${S.sel === g.key ? ' sel' : ''}" data-g="${esc(g.key)}">
-      <header tabindex="0" role="button" aria-label="Elegir a qué convertir ${esc(fam.plural)}"><span class="fi">${ICON.svg(FAMICON[g.fam])}</span><h3>${esc(g.items.length === 1 ? fam.name : fam.plural)} <small>${esc(fmts.slice(0, 4).join(' · '))}${fmts.length > 4 ? ' …' : ''}</small></h3>
-      <span class="to">${L.length ? `<span class="arrow">→</span><b>${esc(L.length > 2 ? L.slice(0, 2).join(' + ') + ` + ${L.length - 2} más` : L.join(' + '))}${c.merge && L.length === 1 && g.items.length > 1 ? ' · unidos' : ''}</b>` : `<span>${g.targets.some(t => t.ok) ? 'elige a qué convertir' : 'sin destino posible'}</span>`}</span>
+      <header tabindex="0" role="button" aria-label="Elegir a qué transmutar ${esc(fam.plural)}"><span class="fi">${ICON.svg(FAMICON[g.fam])}</span><h3>${esc(g.items.length === 1 ? fam.name : fam.plural)} <small>${esc(fmts.slice(0, 4).join(' · '))}${fmts.length > 4 ? ' …' : ''}</small></h3>
+      <span class="to">${L.length ? `<span class="arrow">→</span><b>${esc(L.length > 2 ? L.slice(0, 2).join(' + ') + ` + ${L.length - 2} más` : L.join(' + '))}${c.merge && L.length === 1 && g.items.length > 1 ? ' · unidos' : ''}</b>` : `<span>${g.targets.some(t => t.ok) ? 'elige a qué transmutar' : 'sin destino posible'}</span>`}</span>
       <button class="ib" data-rmg="${esc(g.key)}" title="Quitar este grupo de la lista" aria-label="Quitar grupo">${ICON.svg('x')}</button></header>
       <div class="rows">${g.items.map(rowHtml).join('')}</div></article>`;
   }).join('');
@@ -213,7 +213,7 @@ function render() {
 }
 function rowHtml(it) {
   let st = '';
-  if (it.state === 'listo') st = '<span>Listo para convertir</span>';
+  if (it.state === 'listo') st = '<span>Listo para transmutar</span>';
   else if (it.state === 'cola') st = '<span>En cola…</span>';
   else if (it.state === 'conv') st = `<span>${convText(it)}</span><div class="bar"><i style="width:${Math.round(it.p * 100)}%"></i></div>`;
   else if (it.state === 'hecho') {
@@ -222,7 +222,7 @@ function rowHtml(it) {
     else st = `<span>✓ ${o.dir ? `${o.size} archivos` : kb(o.size)}${it.outs.length > 1 ? ` · ${it.outs.length} archivos` : ''}</span><div class="lnk"><button data-open="${esc(o.path)}">Abrir</button><button data-show="${esc(o.path)}">Ver en la carpeta</button></div>`;
   }
   else if (it.state === 'error') st = esc(it.error);
-  else if (it.state === 'omitido') st = '<span>Ya estaba en ese formato: no hizo falta convertirlo</span>';
+  else if (it.state === 'omitido') st = '<span>Ya estaba en ese formato: no hizo falta transmutarlo</span>';
   const cls = it.state === 'hecho' ? 'ok' : it.state === 'error' ? 'err' : '';
   return `<div class="row${it.state === 'hecho' ? ' done' : ''}" data-i="${it.id}"><input class="ck" type="checkbox" ${it.check ? 'checked' : ''} ${S.run ? 'disabled' : ''} aria-label="Incluir ${esc(it.name)}">
     <div class="nm"><div title="${esc(it.path)}">${esc(it.name)}</div><small>${esc(it.rel && it.rel !== it.name ? it.rel : dirOf(it.path))}</small></div>
@@ -289,7 +289,7 @@ function renderSide() {
   // 3) ajustes del formato marcado
   const t = g.targets.find(x => x.dest === c.dest);
   if (t && view === 'ajustes') h += optsHtml(t, c, g) || `<section class="opts"><p class="why">${esc(t.label)} no tiene ajustes: sale listo así.</p></section>`;
-  $('#sBody').innerHTML = h || '<div class="none">Para este tipo de archivo no hay a qué convertir en este equipo.</div>';
+  $('#sBody').innerHTML = h || '<div class="none">Para este tipo de archivo no hay a qué transmutar en este equipo.</div>';
   if (keepFind) filterChips(keepFind);
   $('#sBody').scrollTop = keepScroll;
 }
@@ -376,11 +376,11 @@ function setDest(d, quiet) {
   $('#destPath').hidden = d !== 'carpeta' || !S.cfg.folder; $('#destPath').textContent = S.cfg.folder || ''; $('#destPath').title = S.cfg.folder || '';
   if (!quiet) window.emil.cfg({ dest: d });
 }
-$('#destSeg').onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.d === 'carpeta') { const f = await window.emil.pickFolder('¿Dónde guardo lo convertido?'); if (!f) return; S.cfg.folder = f; await window.emil.cfg({ folder: f }); } setDest(b.dataset.d); };
+$('#destSeg').onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.d === 'carpeta') { const f = await window.emil.pickFolder('¿Dónde guardo lo transmutado?'); if (!f) return; S.cfg.folder = f; await window.emil.cfg({ folder: f }); } setDest(b.dataset.d); };
 $('#oSub').onchange = e => window.emil.cfg({ sub: e.target.checked });
 $('#oReplace').onchange = async e => { if (e.target.checked && !(await confirm2('¿Reemplazar archivos que ya existan?', 'Si en la carpeta de destino ya hay un archivo con el mismo nombre, Emil lo reemplaza. Lo normal es dejarlo apagado: Emil le pone (2), (3)… al nuevo.', 'Sí, reemplazar'))) { e.target.checked = false; return; } window.emil.cfg({ exists: e.target.checked ? 'reemplazar' : 'renombrar' }); };
 
-// ---------- convertir ----------
+// ---------- transmutar ----------
 function updateGo() {
   const n = S.items.filter(i => i.check && i.state !== 'hecho' && i.state !== 'conv').length;
   const none = S.items.length && groups().some(g => !choiceFor(g).dests.length && g.items.some(i => i.check && i.state !== 'hecho'));
@@ -421,7 +421,7 @@ async function go() {
   render();
 }
 function setProg() { const act = S.items.filter(i => i.state === 'conv'); const p = S.total ? (S.doneN + act.reduce((a, i) => a + i.p, 0)) / S.total : 0; $('#progBar').style.width = Math.round(p * 100) + '%'; $('#progN').textContent = `${S.doneN} de ${S.total}`; }
-$('#bCancel').onclick = async () => { if (!S.run) return; if (await confirm2('¿Detener la conversión?', 'Lo que ya terminó se queda. Lo que está a medias se descarta.', 'Sí, detener')) window.emil.cancel(S.run); };
+$('#bCancel').onclick = async () => { if (!S.run) return; if (await confirm2('¿Detener la transmutación?', 'Lo que ya terminó se queda. Lo que está a medias se descarta.', 'Sí, detener')) window.emil.cancel(S.run); };
 window.emil.on('job', (ev, d) => {
   const base = String(d.id || '').split('#')[0];
   const it = S.items.find(i => i.id === base);
@@ -482,7 +482,7 @@ $('#bHist').onclick = async () => {
   const h = await window.emil.history();
   const rows = h.slice(0, 120).map((x, i) => `<div><time>${new Date(x.t).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })}</time><span title="${esc(x.src)}">${esc(x.src.split(/[\\/]/).pop())} → ${esc((x.outs[0] || '').split(/[\\/]/).pop())}</span><button class="btn ghost" data-show="${esc(x.outs[0] || '')}">Ver</button></div>`).join('');
   dialog.onOpen = bg => bg.querySelectorAll('[data-show]').forEach(b => b.onclick = () => window.emil.show(b.dataset.show));
-  const r = await dialog({ title: 'Lo que ya convertiste', wide: 1, html: h.length ? `<div class="hist">${rows}</div>` : '<p>Todavía no hay nada. Lo que conviertas aparece aquí.</p>', buttons: h.length ? [{ t: 'Borrar historial', v: 'clear' }, { t: 'Cerrar', v: null, pri: 1 }] : [{ t: 'Cerrar', v: null, pri: 1 }] });
+  const r = await dialog({ title: 'Lo que ya transmutaste', wide: 1, html: h.length ? `<div class="hist">${rows}</div>` : '<p>Todavía no hay nada. Lo que transmutes aparece aquí.</p>', buttons: h.length ? [{ t: 'Borrar historial', v: 'clear' }, { t: 'Cerrar', v: null, pri: 1 }] : [{ t: 'Cerrar', v: null, pri: 1 }] });
   dialog.onOpen = null;
   if (r === 'clear') { await window.emil.historyClear(); toast('Historial borrado'); }
 };
@@ -497,9 +497,9 @@ $('#bCfg').onclick = async () => {
   <dt>Excel</dt><dd>${on(st.office.excel, st.office.excel ? 'Instalado' : 'No está')}</dd><dt>PowerPoint</dt><dd>${on(st.office.powerpoint, st.office.powerpoint ? 'Instalado' : 'No está')}</dd><dt>Outlook</dt><dd>${on(st.office.outlook, st.office.outlook ? 'Instalado' : 'No está')}</dd>
   <dt>LibreOffice</dt><dd>${on(st.libre, st.libre ? 'Instalado' : 'No está (opcional y gratis)')}</dd><dt>Comprimidos 7z y RAR</dt><dd>${on(st.tar, st.tar ? 'Los abre Windows' : 'No disponible')}</dd>
   ${ig.win ? `<dt>Clic derecho</dt><dd>${on(ig.menu, ig.menu ? '«Transmutar con Emil» activo' : 'No registrado (reinstala Emil)')}</dd><dt>Barra de Corto Suite</dt><dd>${on(ig.barra, ig.barra ? 'Emil aparece en la barra' : 'No registrado')}</dd>` : ''}
-  <dt>Formatos</dt><dd>${st.formats} formatos · ${st.routes} rutas de conversión</dd></dl>
+  <dt>Formatos</dt><dd>${st.formats} formatos · ${st.routes} rutas de transmutación</dd></dl>
   <div class="opts" style="grid-template-columns:1fr 1fr;border:0;margin-top:14px;padding:0">
-  <label class="f"><span>Conversiones a la vez</span><select id="cPar"><option value="0">Automático</option><option value="1">1 (equipo lento)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+  <label class="f"><span>Transmutaciones a la vez</span><select id="cPar"><option value="0">Automático</option><option value="1">1 (equipo lento)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
   <label class="f"><span>Pantalla de bienvenida</span><select id="cIntro"><option value="si">Mostrar al abrir</option><option value="no">No mostrar</option></select></label></div>`;
   dialog.onOpen = bg => { bg.querySelector('#cPar').value = String(S.cfg.parallel || 0); bg.querySelector('#cIntro').value = localStorage.getItem('emil-intro') === 'no' ? 'no' : 'si'; bg.querySelector('#cPar').onchange = e => { S.cfg.parallel = +e.target.value; window.emil.cfg({ parallel: S.cfg.parallel }); }; bg.querySelector('#cIntro').onchange = e => localStorage.setItem('emil-intro', e.target.value); };
   const r = await dialog({ title: 'Ajustes y motores', wide: 1, html, buttons: [{ t: 'Avisos y licencias', v: 'lic' }, { t: 'Acerca de Emil', v: 'about' }, { t: 'Cerrar', v: null, pri: 1 }] });
@@ -517,16 +517,16 @@ function about() {
 // ---------- ayuda y recorrido ----------
 $('#bHelp').onclick = () => helpMenu();
 async function helpMenu() {
-  const r = await dialog({ title: 'Ayuda', html: `<p><b>Así funciona:</b> traes archivos (o una carpeta), Emil los agrupa por tipo y te muestra solo los destinos que tienen sentido. Eliges, ajustas si quieres y conviertes.</p>
+  const r = await dialog({ title: 'Ayuda', html: `<p><b>Así funciona:</b> traes archivos (o una carpeta), Emil los agrupa por tipo y te muestra solo los destinos que tienen sentido. Eliges, ajustas si quieres y transmutas.</p>
   <p><b>Dónde queda:</b> por defecto, junto al original, con el mismo nombre y la nueva extensión. Nunca reemplaza nada si no se lo pides.</p>
   <p><b>Desde Windows:</b> clic derecho sobre cualquier archivo › «Transmutar con Emil». En Windows 11 está en «Mostrar más opciones».</p>
   <p><b>Destinos apagados:</b> algunos necesitan Word, Excel, PowerPoint, Outlook o LibreOffice en el equipo. Pasa el mouse para ver qué falta.</p>
   <p><b>Nuevo en 1.4.1:</b> «Quitar el fondo (PNG)»: con el cuentagotas tocas el color del fondo, afinas la tolerancia y corriges con los pinceles «Borrar» y «Restaurar» como si fuera una máscara. El recorte sale exactamente como lo marcas y el panel de la derecha se puede ensanchar arrastrando su borde.</p>
-  <p><b>Nuevo en 1.4 · ahora es el transmutador:</b> mientras transmuta, Emil trabaja en su laboratorio (puedes volver a la lista cuando quieras). Con audio, marca el inicio y el final sobre la onda para convertir, recortar o transcribir solo ese tramo. Con imágenes, en «Ajustes › Encuadre» eliges entre transformarla en bruto, recortarla o reencuadrarla en otra proporción con relleno transparente, de color o desenfocado.</p>
-  <p><b>En 1.3:</b> marca varios formatos para el mismo archivo y salen todos juntos en una carpeta «nombre - Emil»; vista previa del video para elegir de dónde sale el GIF, los fotogramas o la portada; puedes volver a convertir lo que ya convertiste; audio más limpio (sin chasquidos, sin retraso, sin picos rotos).</p>
+  <p><b>Nuevo en 1.4 · ahora es el transmutador:</b> mientras transmuta, Emil trabaja en su laboratorio (puedes volver a la lista cuando quieras). Con audio, marca el inicio y el final sobre la onda para transmutar, recortar o transcribir solo ese tramo. Con imágenes, en «Ajustes › Encuadre» eliges entre transformarla en bruto, recortarla o reencuadrarla en otra proporción con relleno transparente, de color o desenfocado.</p>
+  <p><b>En 1.3:</b> marca varios formatos para el mismo archivo y salen todos juntos en una carpeta «nombre - Emil»; vista previa del video para elegir de dónde sale el GIF, los fotogramas o la portada; puedes volver a transmutar lo que ya transmutaste; audio más limpio (sin chasquidos, sin retraso, sin picos rotos).</p>
   <p><b>En 1.2:</b> transcripción de cualquier audio (o del sonido de un video) a Word con marcas de tiempo, texto, o subtítulos SRT y VTT. Se hace en este equipo, sin internet, y reconoce el idioma solo.</p>
   <p><b>Nuevo en 1.1:</b> recortar video marcando entrada y salida (I y O), quemar subtítulos, unir videos, cambiar tamaño de fotos por lote, quitar EXIF y GPS, reconocer texto de escaneos (PDF con texto, Word o TXT, en español e inglés, sin internet), elegir columnas, filtrar y ordenar tablas con vista previa, 7z y comprimidos con contraseña, y carpetas vigiladas (botón «Vigilar»).</p>
-  <p><b>Atajos:</b> Ctrl+O agregar archivos · Ctrl+Enter convertir · Ctrl+Mayús+L modo claro u oscuro · F1 ayuda.</p>`, buttons: [{ t: 'Escríbenos', v: 'mail' }, { t: 'Acerca de Emil', v: 'about' }, { t: 'Ver el recorrido', v: 'tour', pri: 1 }] });
+  <p><b>Atajos:</b> Ctrl+O agregar archivos · Ctrl+Enter transmutar · Ctrl+Mayús+L modo claro u oscuro · F1 ayuda.</p>`, buttons: [{ t: 'Escríbenos', v: 'mail' }, { t: 'Acerca de Emil', v: 'about' }, { t: 'Ver el recorrido', v: 'tour', pri: 1 }] });
   if (r === 'tour') tour(); if (r === 'about') about(); if (r === 'mail') window.emil.url('mailto:mrincon@theempire.tech?subject=Emil%20%C2%B7%20comentario');
 }
 function tour() {
@@ -534,7 +534,7 @@ function tour() {
     { el: S.items.length ? '#queue' : '#empty .zone', t: 'Trae lo que quieras', p: 'Suelta archivos o carpetas completas, o usa los botones. Emil reconoce cada formato por su contenido, aunque la extensión mienta.' },
     { el: '#side', t: 'Elige a qué', p: 'Aquí salen solo los destinos coherentes, ordenados por tipo. Puedes marcar varios a la vez (por ejemplo MP3, un GIF y fotogramas de un mismo video): cada uno tiene sus ajustes en la pestaña «Ajustes» y todo queda junto en una carpeta.' },
     { el: '#destSeg', t: 'Dónde queda', p: 'Junto al original o en otra carpeta. Si el nombre ya existe, Emil le agrega (2) en vez de reemplazar.' },
-    { el: '#bGo', t: 'Y listo', p: 'Convierte varios a la vez. Puedes detener uno o todos. Lo que termines queda en el Historial.' },
+    { el: '#bGo', t: 'Y listo', p: 'Transmuta varios a la vez. Puedes detener uno o todos. Lo que termines queda en el Historial.' },
   ];
   let i = 0; const box = document.createElement('div'); box.id = 'tour'; box.innerHTML = '<div class="hole"></div><div class="tip" role="dialog" aria-live="polite"></div>'; document.body.appendChild(box);
   const end = () => { box.remove(); window.removeEventListener('keydown', key, true); };

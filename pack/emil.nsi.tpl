@@ -9,7 +9,9 @@ Unicode true
 !define PRODUCT "Emil"
 !define VERSION "@VERSION@"
 !define PUBLISHER "the empire"
-!define EXE "Emil Convertidor.exe"
+!define EXE "Emil Transmutador.exe"
+; nombre del ejecutable hasta la 1.4.1
+!define EXE_OLD "Emil Convertidor.exe"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Emil"
 !define CK "Software\the empire\Corto Suite\Complementos\emil"
 
@@ -59,12 +61,16 @@ Function .onInit
     SetRegView 64
   ${EndIf}
   nsExec::Exec 'taskkill /F /IM "${EXE}"'
+  nsExec::Exec 'taskkill /F /IM "${EXE_OLD}"'
 FunctionEnd
 
 Section "Emil (obligatorio)" SecCore
   SectionIn RO
   SetShellVarContext all
   SetOutPath "$INSTDIR"
+  ; 1.4.2 · Emil es el transmutador: se quita el ejecutable con el nombre viejo y su registro de «Abrir con»
+  Delete "$INSTDIR\${EXE_OLD}"
+  DeleteRegKey HKLM "Software\Classes\Applications\${EXE_OLD}"
   RMDir /r "$INSTDIR\resources\app"
   File /r "@DIST@/Emil/*.*"
   WriteUninstaller "$INSTDIR\Desinstalar Emil.exe"
@@ -211,6 +217,7 @@ Function un.onInit
     SetRegView 64
   ${EndIf}
   nsExec::Exec 'taskkill /F /IM "${EXE}"'
+  nsExec::Exec 'taskkill /F /IM "${EXE_OLD}"'
 FunctionEnd
 
 Section "Uninstall"
@@ -234,6 +241,7 @@ Section "Uninstall"
   DeleteRegKey HKLM "Software\Classes\Directory\shell\EmilConvertir"
   DeleteRegKey HKLM "Software\Classes\theempire.Emil.Archivo"
   DeleteRegKey HKLM "Software\Classes\Applications\${EXE}"
+  DeleteRegKey HKLM "Software\Classes\Applications\${EXE_OLD}"
 @UNOPENWITH@
   DeleteRegKey HKLM "${CK}"
   Delete "$APPDATA\the empire\Corto Suite\complementos\emil.json"

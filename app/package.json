@@ -1,8 +1,8 @@
 {
   "name": "emil",
   "productName": "Emil",
-  "version": "1.4.1",
-  "description": "Emil — convertidor. Complemento de Corto Suite. Un producto de the empire.",
+  "version": "1.4.2",
+  "description": "Emil — el transmutador. Complemento de Corto Suite. Un producto de the empire.",
   "main": "main.js",
   "author": "the empire",
   "license": "UNLICENSED"

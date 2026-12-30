@@ -1,3 +1,9 @@
+## Emil 1.4.2 · el transmutador, en todas partes
+
+- Todo lo que se ve dice **transmutar**: botones, íconos al pasar el mouse, ayuda, avisos, carpetas vigiladas, bandeja y mensajes del motor. Ya no queda «convertir» ni «convertidor».
+- El programa se llama ahora **Emil Transmutador.exe**. El instalador quita el ejecutable con el nombre viejo y su registro de «Abrir con», y la barra de Corto Suite lo reconoce con su nombre nuevo.
+- Lo nuevo se guarda en la subcarpeta «Transmutados con Emil». Lo que ya estaba en «Convertidos con Emil» no se mueve.
+
 ## Emil 1.4.1 · quitar el fondo
 
 - **Quitar el fondo (PNG):** nuevo destino para imágenes. En el editor tocas con el cuentagotas el color del fondo (uno o varios), ajustas tolerancia y borde suave, eliges si se quita solo lo conectado al punto tocado o ese color en toda la imagen, y corriges con los pinceles «Borrar» y «Restaurar» (tamaño y dureza, acercar con la rueda, mover con la barra espaciadora, deshacer). Vista sobre cuadros, negro, blanco o la máscara. Sale un PNG con transparencia del tamaño original.

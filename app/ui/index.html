@@ -12,7 +12,7 @@
   <div class="brand"><img src="../img/emil_badge.png" alt=""><b>EMIL</b><i>transmutador</i></div>
   <div class="sp"></div>
   <div class="tb">
-    <button class="ib txt" id="bHist" title="Lo que ya convertiste"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historial</button>
+    <button class="ib txt" id="bHist" title="Lo que ya transmutaste"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historial</button>
     <button class="ib" id="bTheme" title="Modo claro u oscuro (Ctrl+Mayús+L)" aria-label="Cambiar entre modo claro y oscuro"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="ib" id="bCfg" title="Ajustes y motores" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="ib" id="bHelp" title="Ayuda (F1)" aria-label="Ayuda"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.4-2.8 4.2M12 17.6h.01"/></svg></button>
@@ -21,7 +21,7 @@
 </header>
 
 <div id="app">
-  <section id="queue" aria-label="Archivos para convertir">
+  <section id="queue" aria-label="Archivos para transmutar">
     <div id="qbar" hidden>
       <div class="count" id="qCount"></div>
       <button class="btn" id="bAddF"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Agregar archivos</button>
@@ -43,7 +43,7 @@
     </div>
     <div id="groups" hidden></div>
   </section>
-  <aside id="side" aria-label="A qué convertir">
+  <aside id="side" aria-label="A qué transmutar">
     <div class="hd"><h2 id="sTitle">¿En qué lo transmuto?</h2><p id="sSub">Agrega archivos y Emil te muestra a qué se pueden transformar.</p>
       <div class="recipes" id="recipes" hidden><select id="recSel" aria-label="Recetas guardadas"></select><button class="ib" id="recSave" title="Guardar esta elección como receta" aria-label="Guardar receta"><svg class="i" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button></div>
     </div>
@@ -57,7 +57,7 @@
     <div class="seg" id="destSeg" role="group" aria-label="Dónde guardar"><button data-d="junto">Junto al original</button><button data-d="carpeta">En otra carpeta</button></div>
     <span class="path" id="destPath" hidden></span>
     <div class="opts2">
-      <label class="tg sub"><input type="checkbox" id="oSub">Subcarpeta «Convertidos con Emil»</label>
+      <label class="tg sub"><input type="checkbox" id="oSub">Subcarpeta «Transmutados con Emil»</label>
       <label class="tg"><input type="checkbox" id="oReplace">Reemplazar si ya existe</label>
     </div>
   </div>

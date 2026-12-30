@@ -106,7 +106,7 @@ function createWindow() {
   const keep = () => { if (!win || win.isDestroyed()) return; const max = win.isMaximized(); cfg.bounds = Object.assign(max ? (cfg.bounds || {}) : win.getBounds(), { max }); saveCfg(); };
   win.on('resize', keep); win.on('move', keep);
   win.on('maximize', () => win.webContents.send('win-state', true)); win.on('unmaximize', () => win.webContents.send('win-state', false));
-  win.on('close', e => { if (!quitting && WATCH.active() && !process.env.EMIL_TEST) { e.preventDefault(); win.hide(); if (!cfg.trayTold) { cfg.trayTold = true; saveCfg(); try { WATCH.tray && WATCH.tray.displayBalloon({ title: 'Emil sigue vigilando', content: 'Las carpetas vigiladas siguen convirtiendo. Emil está en la bandeja, junto al reloj.' }); } catch { } } } });
+  win.on('close', e => { if (!quitting && WATCH.active() && !process.env.EMIL_TEST) { e.preventDefault(); win.hide(); if (!cfg.trayTold) { cfg.trayTold = true; saveCfg(); try { WATCH.tray && WATCH.tray.displayBalloon({ title: 'Emil sigue vigilando', content: 'Las carpetas vigiladas siguen transmutando. Emil está en la bandeja, junto al reloj.' }); } catch { } } } });
   win.on('closed', () => { win = null; if (worker && !worker.isDestroyed()) worker.destroy(); });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', e => e.preventDefault());
@@ -123,7 +123,7 @@ ipcMain.handle('inspect', async (_e, paths) => { await initP; return core.inspec
 ipcMain.handle('start', (e, batch) => core.start(batch, (ev, d) => { if (!e.sender.isDestroyed()) e.sender.send('job', ev, d); if (ev === 'done' && d.ok) addHist(batch, d); }));
 ipcMain.handle('cancel', (_e, runId, itemId) => core.cancel(runId, itemId));
 ipcMain.handle('cfg-set', (_e, patch) => { Object.assign(cfg, patch); saveCfg(); if (patch.theme && win) win.setBackgroundColor(patch.theme === 'claro' ? '#efe6d3' : '#15120f'); return cfg; });
-ipcMain.handle('pick-files', async () => { const r = await dialog.showOpenDialog(win, { title: 'Elegir archivos para convertir', properties: ['openFile', 'multiSelections'] }); return r.canceled ? [] : r.filePaths; });
+ipcMain.handle('pick-files', async () => { const r = await dialog.showOpenDialog(win, { title: 'Elegir archivos para transmutar', properties: ['openFile', 'multiSelections'] }); return r.canceled ? [] : r.filePaths; });
 ipcMain.handle('pick-folder', async (_e, title) => { const r = await dialog.showOpenDialog(win, { title: title || 'Elegir carpeta', properties: ['openDirectory', 'createDirectory'] }); return r.canceled ? null : r.filePaths[0]; });
 ipcMain.handle('open-path', (_e, p) => shell.openPath(p));
 ipcMain.handle('show-item', (_e, p) => shell.showItemInFolder(p));

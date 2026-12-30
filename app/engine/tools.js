@@ -10,7 +10,7 @@ const { register } = require('./registry');
 const { VIDEO_IN, AUDIO_IN, IMG_IN, imageSources, imageTo } = require('./media');
 
 const isV = f => VIDEO_IN.includes(f);
-const passErr = m => Object.assign(new Error(m || 'Este comprimido tiene contraseña. Escríbela en «Contraseña» y vuelve a convertir.'), { code: 'PASS' });
+const passErr = m => Object.assign(new Error(m || 'Este comprimido tiene contraseña. Escríbela en «Contraseña» y vuelve a transmutar.'), { code: 'PASS' });
 
 // ---------- VIDEO: recorte exacto ----------
 register({
@@ -68,7 +68,7 @@ register({
     const size = +o.size || 22, style = ext === '.ass' || ext === '.ssa' ? '' : `:force_style='Fontname=Arial,Fontsize=${size},PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=${o.box ? 3 : 1},Outline=${o.box ? 6 : 2},Shadow=0,MarginV=${+o.margin || 24}${o.top ? ',Alignment=8' : ''}'`;
     const info = await FF.probe(ctx.src), c = await FF.caps(), plan = FF.videoPlan(c, 'mp4', { q: o.q || 'alta' }, info), out = ctx.out('mp4');
     await FF.exec(['-i', ctx.src, '-map', '0:v:0', ...(info.hasAudio ? ['-map', '0:a:0?'] : []), '-vf', `subtitles='${esc(local)}'${style}`, ...plan.v, ...(info.hasAudio ? ['-c:a', 'copy'] : ['-an']), '-movflags', '+faststart', out], { dur: info.dur, onProgress: ctx.progress, signal: ctx.signal }).catch(async e => {
-      if (e.cancelled || !info.hasAudio) throw e; // si el audio no cabe en MP4 tal cual, se convierte
+      if (e.cancelled || !info.hasAudio) throw e; // si el audio no cabe en MP4 tal cual, se transmuta
       await FF.exec(['-i', ctx.src, '-map', '0:v:0', '-map', '0:a:0?', '-vf', `subtitles='${esc(local)}'${style}`, ...plan.v, ...plan.a, '-movflags', '+faststart', out], { dur: info.dur, onProgress: ctx.progress, signal: ctx.signal });
     });
     return [out];

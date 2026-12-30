@@ -35,7 +35,7 @@ function ps(script, args, signal) {
     const p = execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', f, ...args], { windowsHide: true, timeout: 15 * 60 * 1000, maxBuffer: 8 << 20 }, (e, out, err) => {
       try { fs.unlinkSync(f); } catch { }
       if (signal && signal.aborted) return reject(Object.assign(new Error('Cancelado'), { cancelled: true }));
-      if (e) return reject(new Error(String(err || e.message).split('\n').filter(l => l.trim() && !/^\s*(At |\+|CategoryInfo|FullyQualified)/.test(l)).slice(0, 2).join(' ') || 'Office no pudo convertirlo.'));
+      if (e) return reject(new Error(String(err || e.message).split('\n').filter(l => l.trim() && !/^\s*(At |\+|CategoryInfo|FullyQualified)/.test(l)).slice(0, 2).join(' ') || 'Office no pudo transmutarlo.'));
       resolve(String(out));
     });
     if (signal) signal.addEventListener('abort', () => { try { p.kill(); } catch { } }, { once: true });
@@ -64,7 +64,7 @@ function libre(src, filter, ext, ctx) {
     const p = execFile(ENV.libre, ['-env:UserInstallation=' + prof, '--headless', '--norestore', '--nolockcheck', ...(/\.(html?|mht|mhtml)$/i.test(src) ? ['--infilter=HTML (StarWriter)'] : []), '--convert-to', filter, '--outdir', dir, src], { windowsHide: true, timeout: 15 * 60 * 1000 }, (e, out, err) => {
       if (ctx.signal && ctx.signal.aborted) return reject(Object.assign(new Error('Cancelado'), { cancelled: true }));
       const got = fs.readdirSync(dir).find(n => n.toLowerCase().endsWith('.' + ext));
-      if (!got) return reject(new Error('LibreOffice no pudo convertirlo. ' + String(err || '').split('\n')[0]));
+      if (!got) return reject(new Error('LibreOffice no pudo transmutarlo. ' + String(err || '').split('\n')[0]));
       resolve(path.join(dir, got));
     });
     if (ctx.signal) ctx.signal.addEventListener('abort', () => { try { p.kill(); } catch { } }, { once: true });
